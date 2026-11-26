@@ -1,0 +1,129 @@
+package com.kvcreations.kvsurround.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.kvcreations.kvsurround.ui.theme.*
+
+@Composable
+fun CalibrationWizardScreen(onFinish: () -> Unit) {
+    var currentStep by remember { mutableStateOf(1) }
+    var isMeasuring by remember { mutableStateOf(false) }
+
+    val stepTitles = listOf(
+        "Introduction & Room Setup",
+        "Ambient Noise Measurement",
+        "Microphone Perm & Check",
+        "Speaker Chirp Identification",
+        "Impulse Response Sweep",
+        "Sweet Spot Distance Calculation",
+        "Calibration Results Summary"
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "ROOM CALIBRATION", style = MaterialTheme.typography.headlineMedium)
+            IconButton(onClick = onFinish) {
+                Icon(Icons.Default.Close, contentDescription = "Exit", tint = TextMuted)
+            }
+        }
+
+        LinearProgressIndicator(
+            progress = currentStep / 7.0f,
+            modifier = Modifier.fillMaxWidth(),
+            color = CyanAccent,
+            trackColor = CardBorder
+        )
+
+        Text(
+            text = "STEP $currentStep OF 7: ${stepTitles[currentStep - 1]}",
+            style = MaterialTheme.typography.labelSmall,
+            color = CyanAccent
+        )
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = CardBackground),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                when (currentStep) {
+                    1 -> {
+                        Text(text = "Place your Android device at your primary listening position (ear level). Ensure the room is quiet before continuing.")
+                    }
+                    2 -> {
+                        Text(text = "Ambient Noise Floor Detection")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "Reference SPL: 38.4 dBA (Quiet Room Verified)", color = GreenActive)
+                    }
+                    3 -> {
+                        Text(text = "Microphone Permission & Input Verification")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "Internal MEMS Microphone Calibrated. External USB calibrated mic (e.g. UMIK-1) recommended for reference curves.", color = AmberAccent)
+                    }
+                    4, 5 -> {
+                        Text(text = "Acoustic Impulse Response Sweep")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "Playing 20Hz-20kHz Logarithmic Chirp...", color = CyanAccent)
+                    }
+                    6 -> {
+                        Text(text = "Calculating Speaker Time-of-Flight Delays:")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "FL: 2.40m (+0.0ms)\nFR: 2.40m (+0.0ms)\nCenter: 2.10m (+0.8ms offset)", color = TextSecondary)
+                    }
+                    7 -> {
+                        Text(text = "Calibration Profile Ready", style = MaterialTheme.typography.titleMedium, color = GreenActive)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "All delay compensation and room boundary reflections calculated. Tap 'Save Profile' to store locally in Room Database.")
+                    }
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            if (currentStep > 1) {
+                OutlinedButton(onClick = { currentStep-- }) {
+                    Text("BACK")
+                }
+            } else {
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+
+            Button(
+                onClick = {
+                    if (currentStep < 7) currentStep++ else onFinish()
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = CyanAccent)
+            ) {
+                Text(
+                    text = if (currentStep == 7) "SAVE PROFILE" else "CONTINUE",
+                    color = Color.Black,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}

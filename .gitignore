@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android & Gradle build outputs / local signing files
+.gradle/
+.idea/
+app/build/
+local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
+

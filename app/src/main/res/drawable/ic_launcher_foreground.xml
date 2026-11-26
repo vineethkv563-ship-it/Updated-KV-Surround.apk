@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer acoustic wave arcs in Cyan -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,34 A28,28 0 0,1 74,34"
+        android:strokeWidth="3.5"
+        android:strokeColor="#00E3FD"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M74,74 A28,28 0 0,1 34,74"
+        android:strokeWidth="3.5"
+        android:strokeColor="#00E3FD"
+        android:strokeLineCap="round" />
+    <!-- Side surround emitter nodes -->
+    <path
+        android:fillColor="#00E3FD"
+        android:pathData="M28,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#00E3FD"
+        android:pathData="M80,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- Core subwoofer driver ring in Amber -->
+    <path
+        android:fillColor="#181C24"
+        android:pathData="M54,54m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FF7A00" />
+    <!-- Center phase plug -->
+    <path
+        android:fillColor="#FF7A00"
+        android:pathData="M54,54m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+</vector>

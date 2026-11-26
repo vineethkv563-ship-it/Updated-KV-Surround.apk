@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0f131b;color:#dfe2ee;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#262a33", "on-secondary-container": "#00616d", "surface-container-low": "#181c24", "on-tertiary-fixed": "#2c1600", "on-primary-container": "#5c2800", "tertiary-fixed-dim": "#ffb870", "outline": "#a78b7c", "surface-tint": "#ffb68b", "surface-container": "#1c2028", "on-secondary-fixed-variant": "#004f58", "on-tertiary-container": "#532e00", "on-secondary-fixed": "#001f24", "on-primary-fixed": "#321200", "background": "#0f131b", "surface-container-lowest": "#0a0e16", "surface-bright": "#353942", "on-secondary": "#00363d", "error": "#ffb4ab", "surface-variant": "#31353e", "surface": "#0f131b", "secondary-fixed-dim": "#00daf3", "tertiary-container": "#e48b1b", "on-tertiary": "#4a2800", "tertiary": "#ffb870", "surface-dim": "#0f131b", "primary-fixed-dim": "#ffb68b", "on-error-container": "#ffdad6", "inverse-surface": "#dfe2ee", "primary": "#ffb68b", "secondary-fixed": "#9cf0ff", "primary-fixed": "#ffdbc8", "surface-container-highest": "#31353e", "primary-container": "#ff7a00", "inverse-primary": "#994700", "on-primary": "#522300", "error-container": "#93000a", "inverse-on-surface": "#2c3039", "on-primary-fixed-variant": "#753400", "outline-variant": "#584235", "on-background": "#dfe2ee", "secondary-container": "#00e3fd", "on-surface-variant": "#e0c0af", "secondary": "#bdf4ff", "on-surface": "#dfe2ee", "tertiary-fixed": "#ffdcbe", "on-tertiary-fixed-variant": "#693c00", "on-error": "#690005" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter": "1.5rem", "margin-mobile": "1rem", "space-md": "1rem", "gutter-mobile": "0.75rem", "margin": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-xl": "2.5rem" }, "fontFamily": { "label-md": ["Space Mono"], "headline-md": ["Space Grotesk"], "label-sm": ["Space Mono"], "body-sm": ["Hanken Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "label-lg": ["Space Mono"], "headline-xl": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "body-md": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"] }, "fontSize": { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.08em", "fontWeight": "700" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.625rem", { "lineHeight": "0.875rem", "letterSpacing": "0.1em", "fontWeight": "700" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="KV Surround Acoustic Core Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBmwkAbvUhD-LCUhHXi31yQ5NYJ9Yl0BUeKaa0MZGV26xR5I2ytoR3ChWJFunfTPe93vchs6w5Q_00ioRe0FQ-SyNrvdc_PlbL2izoW92J8q3PTnmhi204fUJq2YvtXXxUacOE69vXg918IOIiZRiVVW3Wg6c1_f2AgZlQB5f48qj3PYvwUjTUrb2B6i-VfaWxnvSrJzbZC4n2VNXGDE-Q7PvT9Xfo0yzzcEPZoPU13qQ"/><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider truncate">KV SURROUND</span></div><span class="font-label-sm text-label-sm uppercase text-on-surface-variant truncate">Dashboard</span></div></div><div class="flex items-center gap-space-xs shrink-0"><div class="flex items-center gap-space-xs px-2 py-1 rounded bg-surface-container-high/80"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-secondary tracking-widest hidden sm:inline">RECEIVER ONLINE</span><span class="font-label-sm text-label-sm text-primary tracking-tight font-bold">(2/5 SPKRS)</span></div><button aria-label="Toggle Mute" class="w-11 h-11 flex items-center justify-center rounded text-on-surface-variant hover:text-primary transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">volume_up</span></button><button aria-label="Power Status" class="w-11 h-11 flex items-center justify-center rounded text-primary-container hover:text-primary transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">power_settings_new</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile pb-space-xl gap-space-md">
+<!-- TOP RECEIVER STATUS STRIP -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary-container shadow-[0_0_8px_#00e3fd]"></span>
+<span class="font-label-md text-label-md text-secondary tracking-widest">KV SURROUND CORE v2.4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">DIRECT DSP</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Host Pipeline</span>
+<span class="font-label-sm text-label-sm text-on-surface">Android AudioTrack Engine (Low Latency)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sink Protocol</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">bluetooth_connected</span>
+<span class="font-label-sm text-label-sm text-primary">BT Dual-Audio (2 Max Hardware Streams)</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Badges Strip -->
+<div class="flex flex-wrap gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-secondary-container bg-surface-container px-2 py-0.5 rounded shadow-sm">96kHz / 24-BIT</span>
+<span class="font-label-sm text-label-sm text-primary-container bg-surface-container px-2 py-0.5 rounded shadow-sm">DSP LIMITER: -0.2dBFS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">BUFFER: 128 SPLS</span>
+</div>
+</section>
+<!-- MASTER VOLUME TACTILE ROTARY DIAL -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center relative shadow-lg overflow-hidden">
+<div class="w-full flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">volume_up</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Acoustic Gain</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest bg-surface-container-lowest px-2 py-1 rounded">MASTER ATTENUATOR</span>
+</div>
+<!-- Tactile Dial Visualizer -->
+<div class="relative w-48 h-48 flex items-center justify-center my-space-xs">
+<!-- Glow & Outer Knurled Ring -->
+<div class="absolute inset-0 rounded-full bg-surface-container-lowest shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)]"></div>
+<!-- SVG Dial Arc -->
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 160 160">
+<!-- Track Ring -->
+<circle cx="80" cy="80" fill="none" r="68" stroke="#262a33" stroke-dasharray="320" stroke-dashoffset="60" stroke-linecap="round" stroke-width="8"></circle>
+<!-- Active Illuminated Arc -->
+<circle class="filter drop-shadow-[0_0_8px_rgba(255,122,0,0.8)] transition-all duration-300" cx="80" cy="80" fill="none" id="vol-arc" r="68" stroke="#ff7a00" stroke-dasharray="320" stroke-dashoffset="135" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Center Physical Dial Face -->
+<div class="relative w-36 h-36 rounded-full bg-surface-container flex flex-col items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+<div class="w-32 h-32 rounded-full bg-gradient-to-b from-surface-container-high via-surface-container to-surface-container-lowest flex flex-col items-center justify-center relative">
+<!-- Dial Pointer Indicator Notch -->
+<div class="absolute top-2 w-1.5 h-3 bg-primary-container rounded-full shadow-[0_0_6px_#ff7a00]"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase -mb-1">Reference</span>
+<span class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tighter font-bold drop-shadow" id="volume-val">-24.5</span>
+<span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">DECIBELS</span>
+</div>
+</div>
+</div>
+<!-- Fine Increment & Rapid Attenuation Controls -->
+<div class="w-full flex items-center justify-between gap-space-xs mt-space-sm pt-space-sm">
+<button class="flex-1 py-2.5 px-3 bg-surface-container hover:bg-surface-container-high rounded text-center transition-all active:scale-95 flex items-center justify-center gap-1 shadow-sm" id="btn-mute" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">volume_off</span>
+<span class="font-label-md text-label-md text-on-surface">MUTE</span>
+</button>
+<div class="flex items-center gap-space-xs">
+<button class="w-12 h-11 bg-surface-container hover:bg-surface-container-high rounded flex items-center justify-center text-on-surface active:scale-90 transition-all shadow-sm" id="btn-vol-down" type="button">
+<span class="font-label-lg text-label-lg font-bold">-0.5</span>
+</button>
+<button class="w-12 h-11 bg-surface-container hover:bg-surface-container-high rounded flex items-center justify-center text-primary-container active:scale-90 transition-all shadow-sm" id="btn-vol-up" type="button">
+<span class="font-label-lg text-label-lg font-bold">+0.5</span>
+</button>
+</div>
+<button class="flex-1 py-2.5 px-3 bg-surface-container hover:bg-surface-container-high rounded text-center transition-all active:scale-95 flex items-center justify-center gap-1 shadow-sm" id="btn-dim" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">nightlight</span>
+<span class="font-label-md text-label-md text-on-surface">DIM -20</span>
+</button>
+</div>
+</section>
+<!-- ACTIVE SURROUND MODE SELECTOR CHIPS -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">surround_sound</span>
+<span class="font-label-md text-label-md text-on-surface uppercase">Acoustic Matrix Engine</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container">5.1 DOWNMIX ON</span>
+</div>
+<!-- Chips Scroll Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="py-2.5 px-3 rounded bg-surface-container text-left flex flex-col gap-0.5 text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="font-label-md text-label-md text-on-surface">Stereo (2.0)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct Bitstream</span>
+</button>
+<button class="py-2.5 px-3 rounded bg-surface-container text-left flex flex-col gap-0.5 text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="font-label-md text-label-md text-on-surface">2.1 Cinema</span>
+<span class="font-label-sm text-label-sm text-tertiary">LFE Synthesizer</span>
+</button>
+<button class="py-2.5 px-3 rounded bg-surface-container text-left flex flex-col gap-0.5 text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="font-label-md text-label-md text-on-surface">3.1 Voice</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dialogue Focus</span>
+</button>
+<button class="py-2.5 px-3 rounded bg-surface-container text-left flex flex-col gap-0.5 text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="font-label-md text-label-md text-on-surface">4.1 Quad</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dual Spatial Ambience</span>
+</button>
+<!-- Active Selected Preset -->
+<button class="col-span-2 py-3 px-3 rounded bg-surface-container-high text-left flex items-center justify-between shadow-[inset_0_0_0_1px_rgba(255,122,0,0.5)] active:scale-98 transition-all" type="button">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_#ff7a00]"></span>
+<span class="font-label-md text-label-md text-primary font-bold">5.1 Surround</span>
+<span class="font-label-sm text-label-sm bg-primary/20 text-primary-fixed px-1.5 py-0.2 rounded font-bold">ACTIVE</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Simulated Dual-Sink Fallback DSP Mode</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-primary">check_circle</span>
+</button>
+</div>
+<!-- Hardware Limiter Disclosure Notice -->
+<div class="p-space-sm bg-surface-container-lowest rounded flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary-container shrink-0 mt-0.5">info</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">Hardware Cap:</strong> 2 active BT streams; 5.1 routed via Virtual Surround Downmix / Wi-Fi Receiver Link.
+      </p>
+</div>
+</section>
+<!-- LIVE SPEAKER SOUNDSTAGE RADAR PREVIEW -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">spatial_audio</span>
+<span class="font-label-md text-label-md text-on-surface uppercase">Acoustic Soundfield Radar</span>
+</div>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-0.5 hover:underline" href="#">
+        ROOM SETUP <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Orthogonal Polar Diagram Container -->
+<div class="relative w-full h-56 bg-surface-container-lowest rounded-xl flex items-center justify-center overflow-hidden">
+<!-- Polar Grid Graphics -->
+<svg class="absolute inset-0 w-full h-full opacity-30" viewbox="0 0 320 220">
+<circle cx="160" cy="120" fill="none" r="95" stroke="#584235" stroke-dasharray="3 3"></circle>
+<circle cx="160" cy="120" fill="none" r="65" stroke="#584235" stroke-dasharray="2 2"></circle>
+<circle cx="160" cy="120" fill="none" r="35" stroke="#584235" stroke-dasharray="2 2"></circle>
+<line stroke="#31353e" stroke-width="1" x1="160" x2="160" y1="15" y2="215"></line>
+<line stroke="#31353e" stroke-width="1" x1="20" x2="300" y1="120" y2="120"></line>
+<!-- Acoustic Dispersion Cones -->
+<polygon fill="#00e3fd" opacity="0.08" points="160,120 70,25 90,15"></polygon>
+<polygon fill="#00e3fd" opacity="0.08" points="160,120 250,25 230,15"></polygon>
+</svg>
+<!-- Center Sweet Spot Listening Position -->
+<div class="absolute top-[120px] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[18px] text-primary">hearing</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">LISTENER</span>
+</div>
+<!-- Front Left Node (Active) -->
+<div class="absolute top-5 left-10 flex flex-col items-center gap-0.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shadow-[0_0_10px_#00daf3] transition-transform active:scale-95">
+<span class="font-label-sm text-label-sm text-secondary-container font-bold">FL</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container font-mono">-2.0dB</span>
+</div>
+<!-- Center Channel Node (Virtual) -->
+<div class="absolute top-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center opacity-70">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">C</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">VIRTUAL</span>
+</div>
+<!-- Front Right Node (Active) -->
+<div class="absolute top-5 right-10 flex flex-col items-center gap-0.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shadow-[0_0_10px_#00daf3] transition-transform active:scale-95">
+<span class="font-label-sm text-label-sm text-secondary-container font-bold">FR</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container font-mono">-2.0dB</span>
+</div>
+<!-- Subwoofer LFE Node (Pulsing Amber) -->
+<div class="absolute bottom-6 left-12 flex flex-col items-center gap-0.5">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center shadow-[0_0_12px_#ff7a00] animate-pulse">
+<span class="material-symbols-outlined text-[16px] text-primary-container">speaker</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">LFE (SUB)</span>
+</div>
+<!-- Surround Left (Disconnected) -->
+<div class="absolute bottom-6 left-28 flex flex-col items-center gap-0.5 opacity-40">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">SL</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OFF</span>
+</div>
+<!-- Surround Right (Disconnected) -->
+<div class="absolute bottom-6 right-28 flex flex-col items-center gap-0.5 opacity-40">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">SR</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OFF</span>
+</div>
+</div>
+</section>
+<!-- INPUT / AUDIO SOURCE SELECTOR -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">input</span>
+<span class="font-label-md text-label-md text-on-surface uppercase">Direct Source In</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-mono">LDAC 990kbps</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Active Source: BT Dual Link -->
+<button class="p-space-sm rounded bg-surface-container-high flex items-center gap-space-sm shadow-[inset_0_0_0_1px_rgba(0,227,253,0.4)] text-left active:scale-95 transition-all" type="button">
+<div class="w-9 h-9 rounded bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">bluetooth_searching</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-secondary truncate">BT Dual-Link</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Sink A + Sink B</span>
+</div>
+</button>
+<button class="p-space-sm rounded bg-surface-container flex items-center gap-space-sm text-left hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<div class="w-9 h-9 rounded bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">audio_file</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Lossless FLAC</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Local SSD Storage</span>
+</div>
+</button>
+<button class="p-space-sm rounded bg-surface-container flex items-center gap-space-sm text-left hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<div class="w-9 h-9 rounded bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">usb</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Optical / DAC</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">USB-C Bit-Perfect</span>
+</div>
+</button>
+<button class="p-space-sm rounded bg-surface-container flex items-center gap-space-sm text-left hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<div class="w-9 h-9 rounded bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">wifi_tethering</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Wi-Fi Stream</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">UPnP / DLNA Core</span>
+</div>
+</button>
+</div>
+</section>
+<!-- PLAYBACK & MASTER CHANNEL CONTROL BAR -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary-container">music_note</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-bold">Hans Zimmer - Dune Suite</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">96kHz / 24-bit PCM Master</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary/10 px-2 py-0.5 rounded shrink-0">DSP PASS</span>
+</div>
+<!-- Scrubber Progress Bar -->
+<div class="w-full flex flex-col gap-1 mt-1">
+<div class="relative w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-2/5 bg-gradient-to-r from-primary-container to-secondary-container rounded-full"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>03:14</span>
+<span class="font-mono text-outline">DYNAMICS LIMITER: OFF</span>
+<span>08:42</span>
+</div>
+</div>
+<!-- Transport Controls -->
+<div class="flex items-center justify-center gap-space-lg pt-space-xs">
+<button aria-label="Previous Track" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[20px]">skip_previous</span>
+</button>
+<button aria-label="Play/Pause" class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-all shadow-[0_0_12px_rgba(255,122,0,0.6)] active:scale-95" id="btn-transport-play" type="button">
+<span class="material-symbols-outlined text-[28px] text-on-primary" id="play-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Next Track" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[20px]">skip_next</span>
+</button>
+</div>
+</section>
+<!-- QUICK ACTION CARDS -->
+<section class="w-full flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider px-1">Tactile Tools</span>
+<div class="grid grid-cols-1 gap-space-xs">
+<!-- Action 1: Calibrate Acoustic Delay -->
+<button class="w-full p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between shadow-sm active:scale-98 transition-all" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-secondary">av_timer</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Calibrate Acoustic Delay</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">BT Stream Phase Alignment (0.0ms)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container-lowest px-2 py-1 rounded">SYNC</span>
+</button>
+<!-- Action 2: Pink Noise Soundfield Sweep -->
+<button class="w-full p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between shadow-sm active:scale-98 transition-all" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-tertiary">graphic_eq</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Speaker Pink Noise Test</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sequential Channel Tone Sweep</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline">play_circle</span>
+</button>
+<!-- Action 3: Save Cinema Room Preset -->
+<button class="w-full p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between shadow-sm active:scale-98 transition-all" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary">bookmark_added</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Save Cinema Room Preset</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Snapshot matrix, trims &amp; EQ</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-surface-container-lowest px-2 py-1 rounded">STORE</span>
+</button>
+</div>
+</section>
+</div>
+<script>
+  (function initDashboard() {
+    let currentVol = -24.5;
+    let isMuted = false;
+    let isDimmed = false;
+    let isPlaying = true;
+
+    const volValEl = document.getElementById('volume-val');
+    const volArcEl = document.getElementById('vol-arc');
+    const btnVolUp = document.getElementById('btn-vol-up');
+    const btnVolDown = document.getElementById('btn-vol-down');
+    const btnMute = document.getElementById('btn-mute');
+    const btnDim = document.getElementById('btn-dim');
+    const btnPlay = document.getElementById('btn-transport-play');
+    const playIcon = document.getElementById('play-icon');
+
+    function updateVolumeDisplay() {
+      if (isMuted) {
+        volValEl.textContent = 'MUTE';
+        volValEl.classList.add('text-outline');
+        volValEl.classList.remove('text-on-surface');
+        volArcEl.style.strokeDashoffset = '320';
+        return;
+      }
+      volValEl.classList.remove('text-outline');
+      volValEl.classList.add('text-on-surface');
+      volValEl.textContent = currentVol.toFixed(1);
+
+      // Arc dash offset mapped from -60dB (empty: 320) to 0dB (full: 60)
+      const clamped = Math.max(-60, Math.min(0, currentVol));
+      const percentage = (clamped - (-60)) / 60; 
+      const offset = 320 - (percentage * 260);
+      volArcEl.style.strokeDashoffset = String(offset);
+    }
+
+    btnVolUp?.addEventListener('click', () => {
+      if (isMuted) isMuted = false;
+      if (currentVol < 0.0) {
+        currentVol = Math.min(0.0, currentVol + 0.5);
+        updateVolumeDisplay();
+      }
+    });
+
+    btnVolDown?.addEventListener('click', () => {
+      if (isMuted) isMuted = false;
+      if (currentVol > -60.0) {
+        currentVol = Math.max(-60.0, currentVol - 0.5);
+        updateVolumeDisplay();
+      }
+    });
+
+    btnMute?.addEventListener('click', () => {
+      isMuted = !isMuted;
+      btnMute.classList.toggle('bg-error-container', isMuted);
+      btnMute.classList.toggle('text-error', isMuted);
+      updateVolumeDisplay();
+    });
+
+    btnDim?.addEventListener('click', () => {
+      isDimmed = !isDimmed;
+      btnDim.classList.toggle('bg-tertiary-container', isDimmed);
+      btnDim.classList.toggle('text-on-tertiary-container', isDimmed);
+      if (isDimmed) {
+        currentVol = Math.max(-60.0, currentVol - 20.0);
+      } else {
+        currentVol = Math.min(0.0, currentVol + 20.0);
+      }
+      updateVolumeDisplay();
+    });
+
+    btnPlay?.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    });
+
+    updateVolumeDisplay();
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl" data-active-classes="text-primary-container relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary-container"><div class="flex justify-between items-center h-16 px-space-xs max-w-md mx-auto"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 transition-all select-none text-primary-container relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary-container" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Dashboard</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="room-setup" href="#"><span class="material-symbols-outlined text-[22px]">spatial_audio</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Room</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="devices" href="#"><span class="material-symbols-outlined text-[22px]">speaker_group</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Devices</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="test" href="#"><span class="material-symbols-outlined text-[22px]">graphic_eq</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Test</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="audio-settings" href="#"><span class="material-symbols-outlined text-[22px]">equalizer</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Settings</span></a></div></nav></body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0f131b;color:#dfe2ee;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#262a33", "on-secondary-container": "#00616d", "surface-container-low": "#181c24", "on-tertiary-fixed": "#2c1600", "on-primary-container": "#5c2800", "tertiary-fixed-dim": "#ffb870", "outline": "#a78b7c", "surface-tint": "#ffb68b", "surface-container": "#1c2028", "on-secondary-fixed-variant": "#004f58", "on-tertiary-container": "#532e00", "on-secondary-fixed": "#001f24", "on-primary-fixed": "#321200", "background": "#0f131b", "surface-container-lowest": "#0a0e16", "surface-bright": "#353942", "on-secondary": "#00363d", "error": "#ffb4ab", "surface-variant": "#31353e", "surface": "#0f131b", "secondary-fixed-dim": "#00daf3", "tertiary-container": "#e48b1b", "on-tertiary": "#4a2800", "tertiary": "#ffb870", "surface-dim": "#0f131b", "primary-fixed-dim": "#ffb68b", "on-error-container": "#ffdad6", "inverse-surface": "#dfe2ee", "primary": "#ffb68b", "secondary-fixed": "#9cf0ff", "primary-fixed": "#ffdbc8", "surface-container-highest": "#31353e", "primary-container": "#ff7a00", "inverse-primary": "#994700", "on-primary": "#522300", "error-container": "#93000a", "inverse-on-surface": "#2c3039", "on-primary-fixed-variant": "#753400", "outline-variant": "#584235", "on-background": "#dfe2ee", "secondary-container": "#00e3fd", "on-surface-variant": "#e0c0af", "secondary": "#bdf4ff", "on-surface": "#dfe2ee", "tertiary-fixed": "#ffdcbe", "on-tertiary-fixed-variant": "#693c00", "on-error": "#690005" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter": "1.5rem", "margin-mobile": "1rem", "space-md": "1rem", "gutter-mobile": "0.75rem", "margin": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-xl": "2.5rem" }, "fontFamily": { "label-md": ["Space Mono"], "headline-md": ["Space Grotesk"], "label-sm": ["Space Mono"], "body-sm": ["Hanken Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "label-lg": ["Space Mono"], "headline-xl": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "body-md": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"] }, "fontSize": { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.08em", "fontWeight": "700" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.625rem", { "lineHeight": "0.875rem", "letterSpacing": "0.1em", "fontWeight": "700" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="KV Surround Acoustic Core Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBmwkAbvUhD-LCUhHXi31yQ5NYJ9Yl0BUeKaa0MZGV26xR5I2ytoR3ChWJFunfTPe93vchs6w5Q_00ioRe0FQ-SyNrvdc_PlbL2izoW92J8q3PTnmhi204fUJq2YvtXXxUacOE69vXg918IOIiZRiVVW3Wg6c1_f2AgZlQB5f48qj3PYvwUjTUrb2B6i-VfaWxnvSrJzbZC4n2VNXGDE-Q7PvT9Xfo0yzzcEPZoPU13qQ"/><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider truncate">KV SURROUND</span></div><span class="font-label-sm text-label-sm uppercase text-on-surface-variant truncate">Test</span></div></div><div class="flex items-center gap-space-xs shrink-0"><div class="flex items-center gap-space-xs px-2 py-1 rounded bg-surface-container-high/80"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-secondary tracking-widest hidden sm:inline">RECEIVER ONLINE</span><span class="font-label-sm text-label-sm text-primary tracking-tight font-bold">(2/5 SPKRS)</span></div><button aria-label="Toggle Mute" class="w-11 h-11 flex items-center justify-center rounded text-on-surface-variant hover:text-primary transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">volume_up</span></button><button aria-label="Power Status" class="w-11 h-11 flex items-center justify-center rounded text-primary-container hover:text-primary transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">power_settings_new</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile pb-space-xl gap-space-lg select-none">
+<!-- Status Reality Banner -->
+<section class="mt-space-md bg-surface-container-low rounded-xl p-space-md shadow-md flex items-start gap-space-sm relative overflow-hidden">
+<div class="absolute -left-1 -top-1 w-24 h-24 bg-primary-container/10 rounded-full blur-xl pointer-events-none"></div>
+<span class="material-symbols-outlined text-primary-container text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-primary tracking-widest">Hardware Reality State</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary-fixed">DUAL SINK</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+        Active dual hardware streams verified on <span class="text-on-surface font-semibold">FL</span> and <span class="text-on-surface font-semibold">FR</span>. Remaining acoustic nodes map dynamically through real-time algorithmic virtual spatializer.
+      </p>
+</div>
+</section>
+<!-- Control Bay: Generator & Test Mode Engine -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Acoustic Signal Bay</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Diagnostics Generator</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-1 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm text-secondary-container tracking-wider">DSP SYNC</span>
+</div>
+</div>
+<!-- Cycle Sequencer Trigger Deck -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<button class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-all" id="toggle-sweep-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="sweep-icon">play_arrow</span>
+</button>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Auto-Cycle Sweep</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">3.0s Cadence / Channel</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 font-label-sm text-label-sm text-primary bg-surface-container-high px-2 py-1 rounded">
+<span id="active-channel-code">FL</span>
+<span class="text-on-surface-variant">/</span>
+<span class="text-on-surface-variant">8 CH</span>
+</div>
+</div>
+<!-- Signal Selector Strip -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Signal Generator Profile</span>
+<div class="grid grid-cols-2 gap-space-xs" id="signal-selector-group">
+<button class="signal-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-container text-on-primary text-left transition-all active:scale-[0.98]" data-signal="pink" type="button">
+<span class="material-symbols-outlined text-[18px]">grain</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold uppercase truncate">Pink Noise</span>
+<span class="font-label-sm text-[9px] opacity-80 leading-none truncate">SPL Reference</span>
+</div>
+</button>
+<button class="signal-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface text-left transition-all active:scale-[0.98]" data-signal="sine" type="button">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold uppercase truncate">1kHz Sine</span>
+<span class="font-label-sm text-[9px] opacity-80 leading-none truncate">Harmonic Purity</span>
+</div>
+</button>
+<button class="signal-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface text-left transition-all active:scale-[0.98]" data-signal="voice" type="button">
+<span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold uppercase truncate">Spoken ID</span>
+<span class="font-label-sm text-[9px] opacity-80 leading-none truncate">Channel Voice</span>
+</div>
+</button>
+<button class="signal-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface text-left transition-all active:scale-[0.98]" data-signal="sub" type="button">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold uppercase truncate">LF Sweep</span>
+<span class="font-label-sm text-[9px] opacity-80 leading-none truncate">20-120 Hz Sub</span>
+</div>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive Channel Matrix (8 Channels) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Acoustic Soundfield Nodes</span>
+<span class="font-label-sm text-label-sm text-secondary-container">7.1 CORE BUS</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm" id="channel-matrix">
+<!-- Front Left (FL) -->
+<div class="channel-card bg-surface-container-high rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-FL">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">FL</span>
+<span class="font-label-sm text-[10px] text-primary truncate max-w-[90px]">Phys BT Sink 1</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-[9px] uppercase tracking-wider">LOCKED</span>
+</div>
+<!-- VU Ladder -->
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-primary-container rounded-sm transition-all duration-150" style="height: 75%;"></div>
+<div class="vu-bar w-full bg-primary-container rounded-sm transition-all duration-150" style="height: 70%;"></div>
+<div class="vu-bar w-full bg-primary-container rounded-sm transition-all duration-150" style="height: 60%;"></div>
+<div class="vu-bar w-full bg-primary-container rounded-sm transition-all duration-150" style="height: 82%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">-18 dBFS</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-primary font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('FL')" type="button">
+            TEST FL
+          </button>
+</div>
+</div>
+<!-- Front Right (FR) -->
+<div class="channel-card bg-surface-container-high rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-FR">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">FR</span>
+<span class="font-label-sm text-[10px] text-secondary truncate max-w-[90px]">Phys BT Sink 2</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[9px] uppercase tracking-wider">LOCKED</span>
+</div>
+<!-- VU Ladder -->
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-secondary-container rounded-sm transition-all duration-150" style="height: 78%;"></div>
+<div class="vu-bar w-full bg-secondary-container rounded-sm transition-all duration-150" style="height: 72%;"></div>
+<div class="vu-bar w-full bg-secondary-container rounded-sm transition-all duration-150" style="height: 65%;"></div>
+<div class="vu-bar w-full bg-secondary-container rounded-sm transition-all duration-150" style="height: 80%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">-18 dBFS</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-secondary font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('FR')" type="button">
+            TEST FR
+          </button>
+</div>
+</div>
+<!-- Center (C) -->
+<div class="channel-card bg-surface-container rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-C">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">C</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant truncate max-w-[90px]">Matrixed Phantom</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-[9px] uppercase tracking-wider">VIRTUAL</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 15%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 20%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 10%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 12%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">DUAL-MONO</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('C')" type="button">
+            TEST C
+          </button>
+</div>
+</div>
+<!-- Subwoofer (LFE) -->
+<div class="channel-card bg-surface-container rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-LFE">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">LFE</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant truncate max-w-[90px]">80Hz Low-Pass</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-fixed font-label-sm text-[9px] uppercase tracking-wider">BASS MGT</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-tertiary-container rounded-sm" style="height: 40%;"></div>
+<div class="vu-bar w-full bg-tertiary-container rounded-sm" style="height: 55%;"></div>
+<div class="vu-bar w-full bg-tertiary-container rounded-sm" style="height: 35%;"></div>
+<div class="vu-bar w-full bg-tertiary-container rounded-sm" style="height: 48%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SUB RUMBLE</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-tertiary font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('LFE')" type="button">
+            TEST SUB
+          </button>
+</div>
+</div>
+<!-- Surround Left (SL) -->
+<div class="channel-card bg-surface-container rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-SL">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">SL</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant truncate max-w-[90px]">Phase Inverted</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-[9px] uppercase tracking-wider">DSP PHASING</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 12%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 18%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 14%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 8%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">VIRTUAL</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('SL')" type="button">
+            TEST SL
+          </button>
+</div>
+</div>
+<!-- Surround Right (SR) -->
+<div class="channel-card bg-surface-container rounded-xl p-space-sm flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-300" id="card-SR">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">SR</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant truncate max-w-[90px]">Phase Inverted</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-[9px] uppercase tracking-wider">DSP PHASING</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 14%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 20%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 16%;"></div>
+<div class="vu-bar w-full bg-outline-variant rounded-sm" style="height: 10%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">VIRTUAL</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('SR')" type="button">
+            TEST SR
+          </button>
+</div>
+</div>
+<!-- Rear Left (RL) -->
+<div class="channel-card bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between shadow-md opacity-75 relative overflow-hidden transition-all duration-300" id="card-RL">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface-variant">RL</span>
+<span class="font-label-sm text-[10px] text-outline-variant truncate max-w-[90px]">Standby Bus</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-[9px] uppercase tracking-wider">STANDBY</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-outline-variant">IDLE</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-on-surface-variant font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('RL')" type="button">
+            TEST RL
+          </button>
+</div>
+</div>
+<!-- Rear Right (RR) -->
+<div class="channel-card bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between shadow-md opacity-75 relative overflow-hidden transition-all duration-300" id="card-RR">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface-variant">RR</span>
+<span class="font-label-sm text-[10px] text-outline-variant truncate max-w-[90px]">Standby Bus</span>
+</div>
+<span class="status-indicator px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-[9px] uppercase tracking-wider">STANDBY</span>
+</div>
+<div class="flex items-end gap-1 h-8 my-space-xs bg-surface-container-lowest p-1 rounded">
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+<div class="vu-bar w-full bg-surface-variant rounded-sm" style="height: 5%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">IDLE</span>
+<button class="px-2 py-1 bg-surface-container-lowest hover:bg-surface-bright text-on-surface-variant font-label-sm text-label-sm rounded uppercase active:scale-95 transition-all" onclick="testChannel('RR')" type="button">
+            TEST RR
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Audio Engine Telemetry & Calibrator -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">memory</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Engine Telemetry</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-lowest text-primary">DSP v4.19</span>
+</div>
+<!-- Telemetry Badges Strip -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Sample Rate</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">48,000 Hz</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Buffer Size</span>
+<span class="font-label-md text-label-md text-secondary font-bold">256 f (5.3ms)</span>
+</div>
+</div>
+<!-- Master Pink Noise Calibrator with SPL Gauge -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Acoustic Reference</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Master Calibrator</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold" id="spl-readout">74.8</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">dBA</span>
+</div>
+</div>
+<!-- Meter Visual Bar -->
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden p-0.5 flex items-center">
+<div class="h-full bg-gradient-to-r from-secondary via-primary to-primary-container rounded-full transition-all duration-300" id="spl-bar" style="width: 75%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-[9px] text-on-surface-variant">
+<span>50 dBA (Noise Floor)</span>
+<span class="text-primary font-bold">75 dBA REF</span>
+<span>90 dBA (Peak)</span>
+</div>
+</div>
+<!-- Per-Channel Alignment Toggles (FL / FR Phase Alignment) -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Phase Alignment Core</span>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-bold">FL Phase</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">0 ms delay</span>
+</div>
+<div class="flex bg-surface-container-high rounded p-0.5">
+<button class="phase-btn-fl px-2.5 py-1 text-on-primary bg-primary-container rounded font-label-sm text-[10px] font-bold" type="button">0°</button>
+<button class="phase-btn-fl px-2.5 py-1 text-on-surface-variant rounded font-label-sm text-[10px] font-bold" type="button">180°</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-bold">FR Phase</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">0 ms delay</span>
+</div>
+<div class="flex bg-surface-container-high rounded p-0.5">
+<button class="phase-btn-fr px-2.5 py-1 text-on-primary bg-primary-container rounded font-label-sm text-[10px] font-bold" type="button">0°</button>
+<button class="phase-btn-fr px-2.5 py-1 text-on-surface-variant rounded font-label-sm text-[10px] font-bold" type="button">180°</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const channels = ['FL', 'C', 'FR', 'SL', 'SR', 'LFE', 'RL', 'RR'];
+    let currentIdx = 0;
+    let sweepInterval = null;
+    let isSweeping = false;
+
+    window.testChannel = function (ch) {
+      channels.forEach((c) => {
+        const card = document.getElementById('card-' + c);
+        if (card) {
+          card.classList.remove('bg-surface-container-highest', 'ring-2');
+          if (c === 'FL' || c === 'FR') {
+            card.classList.add('bg-surface-container-high');
+          } else if (c === 'RL' || c === 'RR') {
+            card.classList.add('bg-surface-container-low');
+          } else {
+            card.classList.add('bg-surface-container');
+          }
+        }
+      });
+
+      const activeCard = document.getElementById('card-' + ch);
+      if (activeCard) {
+        activeCard.classList.remove('bg-surface-container-low', 'bg-surface-container', 'bg-surface-container-high');
+        activeCard.classList.add('bg-surface-container-highest');
+      }
+
+      const activeCode = document.getElementById('active-channel-code');
+      if (activeCode) {
+        activeCode.textContent = ch;
+      }
+
+      // Animate SPL fluctuation slightly on click
+      const splText = document.getElementById('spl-readout');
+      const splBar = document.getElementById('spl-bar');
+      if (splText && splBar) {
+        const val = (74.2 + Math.random() * 1.6).toFixed(1);
+        splText.textContent = val;
+        splBar.style.width = Math.min(100, Math.max(30, (val / 90) * 100)) + '%';
+      }
+    };
+
+    const toggleBtn = document.getElementById('toggle-sweep-btn');
+    const sweepIcon = document.getElementById('sweep-icon');
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        if (!isSweeping) {
+          isSweeping = true;
+          if (sweepIcon) sweepIcon.textContent = 'pause';
+          toggleBtn.classList.remove('bg-primary-container');
+          toggleBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+
+          testChannel(channels[currentIdx]);
+          sweepInterval = setInterval(() => {
+            currentIdx = (currentIdx + 1) % channels.length;
+            testChannel(channels[currentIdx]);
+          }, 3000);
+        } else {
+          isSweeping = false;
+          if (sweepIcon) sweepIcon.textContent = 'play_arrow';
+          toggleBtn.classList.add('bg-primary-container', 'text-on-primary');
+          toggleBtn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+          clearInterval(sweepInterval);
+        }
+      });
+    }
+
+    // Signal Selectors Micro-Interaction
+    const signalButtons = document.querySelectorAll('.signal-btn');
+    signalButtons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        signalButtons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        });
+        this.classList.add('bg-primary-container', 'text-on-primary');
+        this.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      });
+    });
+
+    // Phase Invert Toggles
+    function setupPhaseGroup(selector) {
+      const btns = document.querySelectorAll(selector);
+      btns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          btns.forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          this.classList.add('bg-primary-container', 'text-on-primary');
+          this.classList.remove('text-on-surface-variant');
+        });
+      });
+    }
+    setupPhaseGroup('.phase-btn-fl');
+    setupPhaseGroup('.phase-btn-fr');
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl" data-active-classes="text-primary-container relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary-container"><div class="flex justify-between items-center h-16 px-space-xs max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Dashboard</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="room-setup" href="#"><span class="material-symbols-outlined text-[22px]">spatial_audio</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Room</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="devices" href="#"><span class="material-symbols-outlined text-[22px]">speaker_group</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Devices</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 transition-all select-none text-primary-container relative after:content-[''] after:absolute after:bottom-1 after:w-8 after:h-0.5 after:bg-primary-container" data-path="test" href="#"><span class="material-symbols-outlined text-[22px]">graphic_eq</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Test</span></a><a class="flex flex-col items-center justify-center gap-space-xs flex-1 h-14 text-on-surface-variant hover:text-on-surface transition-all select-none" data-path="audio-settings" href="#"><span class="material-symbols-outlined text-[22px]">equalizer</span><span class="font-label-sm text-label-sm uppercase tracking-tight">Settings</span></a></div></nav></body></html>

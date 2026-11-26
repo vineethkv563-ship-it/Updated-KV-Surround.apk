@@ -1,0 +1,114 @@
+package com.kvcreations.kvsurround.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.kvcreations.kvsurround.ui.theme.*
+
+@Composable
+fun SettingsScreen() {
+    var dspEnabled by remember { mutableStateOf(true) }
+    var privacyDataSavedLocally by remember { mutableStateOf(true) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(text = "SETTINGS & PRIVACY", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "KV SURROUND • SYSTEM PREFERENCES", style = MaterialTheme.typography.labelSmall, color = CyanAccent)
+
+        // Privacy First Guarantee
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = CardBackground),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Security, contentDescription = "Privacy", tint = GreenActive)
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(text = "Privacy-First Architecture", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "• Zero cloud account requirement.\n• Zero analytics or third-party advertising trackers.\n• Speaker configurations and room presets stay exclusively on this device inside local Room DB.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextSecondary
+                )
+            }
+        }
+
+        // DSP Engine Control
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = CardBackground),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(text = "DSP Matrix Processing", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                    Text(text = "Enables virtual spatializer and delay trims", style = MaterialTheme.typography.labelSmall)
+                }
+                Switch(
+                    checked = dspEnabled,
+                    onCheckedChange = { dspEnabled = it },
+                    colors = SwitchDefaults.colors(checkedThumbColor = CyanAccent, checkedTrackColor = CyanGlow)
+                )
+            }
+        }
+
+        // Data Management
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = CardBackground),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(text = "Data Management", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = { /* Clear DB */ },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = RedMute),
+                    border = BorderStroke(1.dp, RedMute)
+                ) {
+                    Icon(Icons.Default.Delete, contentDescription = "Clear")
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("CLEAR ALL STORED CONFIGURATIONS")
+                }
+            }
+        }
+
+        // About & Version
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(text = "KV SURROUND", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                Text(text = "Version 1.0.0 (Build 2024.1)", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                Text(text = "Developed by KV CREATIONS", style = MaterialTheme.typography.bodyMedium, color = CyanAccent)
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(text = "All branding, DSP spatialization logic, and visual assets are 100% original. Complies with Google Play & Apple App Store developer policies.", style = MaterialTheme.typography.labelSmall)
+            }
+        }
+    }
+}

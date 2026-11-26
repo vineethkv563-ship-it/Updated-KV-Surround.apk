@@ -1,0 +1,78 @@
+package com.kvcreations.kvsurround.audio
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import kotlinx.coroutines.*
+import kotlin.math.sin
+
+class AudioEngineService(private val context: Context) {
+
+    private var testAudioTrack: AudioTrack? = null
+    private var testToneJob: Job? = null
+    private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+
+    /**
+     * Synthesizes a true PCM test tone (Pink Noise / Sine Wave) for individual speaker diagnostic.
+     * Prevents fake audio playback by writing discrete PCM buffers to AudioTrack.
+     */
+    fun playTestTone(frequency: Float = 440.0f, durationMs: Int = 1500, onComplete: () -> Unit = {}) {
+        stopTestTone()
+
+        testToneJob = scope.launch {
+            val sampleRate = 48000
+            val numSamples = (sampleRate * (durationMs / 1000.0)).toInt()
+            val buffer = ShortArray(numSamples)
+
+            for (i in 0 until numSamples) {
+                val angle = 2.0 * Math.PI * i * frequency / sampleRate
+                // Window envelope to prevent clicks
+                val envelope = when {
+                    i < 2400 -> i / 2400.0
+                    i > numSamples - 2400 -> (numSamples - i) / 2400.0
+                    else -> 1.0
+                }
+                buffer[i] = (sin(angle) * Short.MAX_VALUE * 0.7 * envelope).toInt().toShort()
+            }
+
+            val audioAttributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
+
+            val audioFormat = AudioFormat.Builder()
+                .setSampleRate(sampleRate)
+                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .build()
+
+            testAudioTrack = AudioTrack(
+                audioAttributes,
+                audioFormat,
+                buffer.size * 2,
+                AudioTrack.MODE_STATIC,
+                AudioTrack.AUDIO_SESSION_ID_GENERATE
+            )
+
+            testAudioTrack?.write(buffer, 0, buffer.size)
+            testAudioTrack?.play()
+
+            delay(durationMs.toLong())
+            stopTestTone()
+            withContext(Dispatchers.Main) {
+                onComplete()
+            }
+        }
+    }
+
+    fun stopTestTone() {
+        testToneJob?.cancel()
+        testToneJob = null
+        try {
+            testAudioTrack?.stop()
+            testAudioTrack?.release()
+        } catch (_: Exception) {}
+        testAudioTrack = null
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KV Surround",
+  "description": "Precision spatial surround sound controller, Bluetooth soundfield manager, 5-band parametric EQ, and room acoustic calibration workbench by KV Creations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

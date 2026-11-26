@@ -1,0 +1,85 @@
+package com.kvcreations.kvsurround.ui.theme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+// Original KV Surround Signature Palette: Graphite Darkroom with Cyan & Amber accents
+val BackgroundDark = Color(0xFF090C10)
+val SurfaceDark = Color(0xFF131720)
+val CardBackground = Color(0xFF1A202C)
+val CardBorder = Color(0xFF283142)
+
+val CyanAccent = Color(0xFF00E5FF)
+val CyanGlow = Color(0x3300E5FF)
+val AmberAccent = Color(0xFFFF9100)
+val RedMute = Color(0xFFFF5252)
+val GreenActive = Color(0xFF00E676)
+
+val TextPrimary = Color(0xFFF1F5F9)
+val TextSecondary = Color(0xFF94A3B8)
+val TextMuted = Color(0xFF64748B)
+
+private val DarkColorScheme = darkColorScheme(
+    primary = CyanAccent,
+    onPrimary = Color.Black,
+    primaryContainer = CardBackground,
+    onPrimaryContainer = CyanAccent,
+    secondary = AmberAccent,
+    onSecondary = Color.Black,
+    background = BackgroundDark,
+    onBackground = TextPrimary,
+    surface = SurfaceDark,
+    onSurface = TextPrimary,
+    surfaceVariant = CardBackground,
+    onSurfaceVariant = TextSecondary,
+    outline = CardBorder
+)
+
+val KVSurroundTypography = Typography(
+    headlineLarge = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp,
+        color = TextPrimary
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        color = TextPrimary
+    ),
+    titleMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        color = TextPrimary
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        color = TextSecondary
+    ),
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 11.sp,
+        color = TextMuted
+    )
+)
+
+@Composable
+fun KVSurroundTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = DarkColorScheme,
+        typography = KVSurroundTypography,
+        content = content
+    )
+}

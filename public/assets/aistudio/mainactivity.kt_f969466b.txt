@@ -1,0 +1,123 @@
+package com.kvcreations.kvsurround.ui
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.*
+import com.kvcreations.kvsurround.ui.screens.*
+import com.kvcreations.kvsurround.ui.theme.*
+
+sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
+    object Home : Screen("home", "Home", Icons.Default.Home)
+    object Devices : Screen("devices", "Devices", Icons.Default.Bluetooth)
+    object Mixer : Screen("mixer", "Mixer", Icons.Default.GraphicEq)
+    object Calibration : Screen("calibration", "Calibration", Icons.Default.Speed)
+    object Settings : Screen("settings", "Settings", Icons.Default.Settings)
+    object SpeakerConfig : Screen("speaker_config/{speakerId}", "Speaker Config", Icons.Default.VolumeUp) {
+        fun createRoute(speakerId: String) = "speaker_config/$speakerId"
+    }
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            KVSurroundTheme {
+                MainAppScaffold()
+            }
+        }
+    }
+}
+
+@Composable
+fun MainAppScaffold() {
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    Scaffold(
+        containerColor = BackgroundDark,
+        bottomBar = {
+            // Display Bottom Bar on primary 4 tabs
+            val mainTabs = listOf(Screen.Home, Screen.Devices, Screen.Mixer, Screen.Settings)
+            if (mainTabs.any { it.route == currentRoute }) {
+                NavigationBar(
+                    containerColor = SurfaceDark,
+                    tonalElevation = 8.dp
+                ) {
+                    mainTabs.forEach { screen ->
+                        NavigationBarItem(
+                            icon = { Icon(screen.icon, contentDescription = screen.title) },
+                            label = { Text(screen.title) },
+                            selected = currentRoute == screen.route,
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = BackgroundDark,
+                                selectedTextColor = CyanAccent,
+                                indicatorColor = CyanAccent,
+                                unselectedIconColor = TextMuted,
+                                unselectedTextColor = TextMuted
+                            ),
+                            onClick = {
+                                if (currentRoute != screen.route) {
+                                    navController.navigate(screen.route) {
+                                        popUpTo(navController.graph.startDestinationId) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Screen.Home.route,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(Screen.Home.route) {
+                HomeScreen(
+                    navController = navController,
+                    onOpenCalibration = { navController.navigate(Screen.Calibration.route) },
+                    onOpenSpeaker = { speakerId -> navController.navigate(Screen.SpeakerConfig.createRoute(speakerId)) }
+                )
+            }
+            composable(Screen.Devices.route) {
+                DevicesScreen(
+                    onConfigureSpeaker = { speakerId -> navController.navigate(Screen.SpeakerConfig.createRoute(speakerId)) }
+                )
+            }
+            composable(Screen.Mixer.route) {
+                MixerScreen()
+            }
+            composable(Screen.Calibration.route) {
+                CalibrationWizardScreen(onFinish = { navController.popBackStack() })
+            }
+            composable(Screen.Settings.route) {
+                SettingsScreen()
+            }
+            composable(Screen.SpeakerConfig.route) { backStackEntry ->
+                val speakerId = backStackEntry.arguments?.getString("speakerId") ?: ""
+                SpeakerConfigScreen(
+                    speakerId = speakerId,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+    }
+}

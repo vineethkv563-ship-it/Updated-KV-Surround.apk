@@ -1,0 +1,112 @@
+package com.kvcreations.kvsurround.data.database
+
+import android.content.Context
+import androidx.room.*
+import kotlinx.coroutines.flow.Flow
+
+// Speaker Channel Definitions
+enum class SpeakerChannel(val label: String, val shortCode: String, val isSurround: Boolean) {
+    FRONT_LEFT("Front Left", "FL", false),
+    FRONT_RIGHT("Front Right", "FR", false),
+    CENTER("Center", "C", false),
+    SURROUND_LEFT("Surround Left", "SL", true),
+    SURROUND_RIGHT("Surround Right", "SR", true),
+    REAR_LEFT("Rear Left", "RL", true),
+    REAR_RIGHT("Rear Right", "RR", true),
+    LFE("Low Frequency Effects", "SUB", false),
+    CUSTOM("Custom Channel", "AUX", false)
+}
+
+@Entity(tableName = "speakers")
+data class SpeakerEntity(
+    @PrimaryKey val id: String, // MAC address or UUID
+    val name: String,
+    val channel: SpeakerChannel,
+    val isConnected: Boolean = false,
+    val volume: Float = 0.8f, // 0.0 to 1.0
+    val isMuted: Boolean = false,
+    val isSolo: Boolean = false,
+    val distanceMeters: Float = 2.4f,
+    val delayMs: Int = 0,
+    val orientationDegrees: Int = 0,
+    val posX: Float = 0.5f, // Normalized 0.0 - 1.0 in polar room
+    val posY: Float = 0.5f
+)
+
+@Entity(tableName = "audio_presets")
+data class AudioPresetEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val isDefault: Boolean = false,
+    val masterVolume: Float = 0.8f,
+    val bassGain: Float = 0.0f, // -12dB to +12dB
+    val midGain: Float = 0.0f,
+    val trebleGain: Float = 0.0f,
+    val stereoWideningAperture: Float = 1.0f,
+    val subwooferCrossoverHz: Int = 80
+)
+
+@Dao
+interface SpeakerDao {
+    @Query("SELECT * FROM speakers")
+    fun getAllSpeakers(): Flow<List<SpeakerEntity>>
+
+    @Query("SELECT * FROM speakers WHERE id = :id")
+    suspend fun getSpeakerById(id: String): SpeakerEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSpeaker(speaker: SpeakerEntity)
+
+    @Update
+    suspend fun updateSpeaker(speaker: SpeakerEntity)
+
+    @Delete
+    suspend fun deleteSpeaker(speaker: SpeakerEntity)
+
+    @Query("UPDATE speakers SET isConnected = :connected WHERE id = :id")
+    suspend fun updateConnectionStatus(id: String, connected: Boolean)
+
+    @Query("UPDATE speakers SET isConnected = 0")
+    suspend fun markAllDisconnected()
+
+    @Query("DELETE FROM speakers")
+    suspend fun clearAll()
+}
+
+@Dao
+interface PresetDao {
+    @Query("SELECT * FROM audio_presets")
+    fun getAllPresets(): Flow<List<AudioPresetEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertPreset(preset: AudioPresetEntity)
+
+    @Delete
+    suspend fun deletePreset(preset: AudioPresetEntity)
+
+    @Query("DELETE FROM audio_presets WHERE isDefault = 0")
+    suspend fun clearCustomPresets()
+}
+
+@Database(entities = [SpeakerEntity::class, AudioPresetEntity::class], version = 1, exportSchema = false)
+abstract class KVSurroundDatabase : RoomDatabase() {
+    abstract fun speakerDao(): SpeakerDao
+    abstract fun presetDao(): PresetDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: KVSurroundDatabase? = null
+
+        fun getDatabase(context: Context): KVSurroundDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    KVSurroundDatabase::class.java,
+                    "kv_surround_db"
+                ).build()
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}

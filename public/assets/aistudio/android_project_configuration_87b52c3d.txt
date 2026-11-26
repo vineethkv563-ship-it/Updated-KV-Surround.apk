@@ -1,0 +1,167 @@
+// =============================================================================
+// KV SURROUND — ANDROID PROJECT ARCHITECTURE & COMPLETE SOURCE CODE
+// Developed by: KV CREATIONS
+// Package: com.kvcreations.kvsurround
+// Target: Android Studio / Kotlin / Jetpack Compose / Material 3 / Room / Coroutines
+// =============================================================================
+
+/*
+ =============================================================================
+ FILE: app/build.gradle.kts
+ =============================================================================
+*/
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.ksp)
+}
+
+android {
+    namespace = "com.kvcreations.kvsurround"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.kvcreations.kvsurround"
+        minSdk = 29
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.8"
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("androidx.activity:activity-compose:1.8.2")
+    implementation(platform("androidx.compose:compose-bom:2024.02.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
+
+    // Room Database
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+/*
+ =============================================================================
+ FILE: app/src/main/AndroidManifest.xml
+ =============================================================================
+*/
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Bluetooth Permissions for Android 12+ (API 31+) -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Legacy Bluetooth permissions for Android 10 & 11 (API 29-30) -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!-- Microphone Permission for Calibration sweeps -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Audio Settings modification -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <application
+        android:name=".KVSurroundApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KVSurround">
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.KVSurround">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+/*
+ =============================================================================
+ FILE: app/src/main/java/com/kvcreations/kvsurround/KVSurroundApplication.kt
+ =============================================================================
+*/
+package com.kvcreations.kvsurround
+
+import android.app.Application
+import com.kvcreations.kvsurround.data.database.KVSurroundDatabase
+import com.kvcreations.kvsurround.data.repository.SpeakerRepository
+import com.kvcreations.kvsurround.data.repository.PresetRepository
+import com.kvcreations.kvsurround.bluetooth.BluetoothService
+import com.kvcreations.kvsurround.audio.AudioEngineService
+
+class KVSurroundApplication : Application() {
+    val database by lazy { KVSurroundDatabase.getDatabase(this) }
+    val speakerRepository by lazy { SpeakerRepository(database.speakerDao()) }
+    val presetRepository by lazy { PresetRepository(database.presetDao()) }
+    val bluetoothService by lazy { BluetoothService(this) }
+    val audioEngineService by lazy { AudioEngineService(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+    }
+}
